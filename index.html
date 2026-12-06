@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athiena Rachel Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: gallery wall. Each project is a coloured stage (taken from the work's own palette) beside a short caption. */
+:root{
+  color-scheme: light;
+  --wall:#ECEDF1;        /* cool paper grey */
+  --ink:#15161C;         /* blue-black text */
+  --mute:#5E6070;        /* secondary text */
+  --rule:#CFD1DA;        /* hairlines */
+  --signal:#2B3CF0;      /* single accent, used for the name and links */
+  --stage-devs:#0C0A1E;
+  --stage-film:#1B49D6;
+  --stage-tv:#D8385F;
+  --stage-meal:#1C1613;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--wall);color:var(--ink);font:400 1rem/1.6 var(--body);margin:0;
+  padding-block:0 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin-inline:auto}
+a{color:var(--signal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+
+/* hero */
+.hero{padding-block:clamp(2.5rem,7vw,5.5rem) clamp(2rem,5vw,3.5rem);display:grid;gap:2rem;grid-template-columns:minmax(0,1fr)}
+.eyebrow{font:500 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 1.25rem}
+h1{font:700 clamp(2.8rem,10vw,7.5rem)/.92 var(--display);letter-spacing:-.03em;margin:0;color:var(--signal);text-wrap:balance}
+.lede{font-size:clamp(1.05rem,2.2vw,1.35rem);line-height:1.5;max-width:40rem;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem}
+.facts span{font:500 .75rem/1 var(--mono);letter-spacing:.04em;border:1px solid var(--rule);padding:.55rem .75rem;border-radius:99px}
+
+.scope{border-block:1px solid var(--rule);padding-block:1.1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font:500 .8rem/1.4 var(--mono);color:var(--mute)}
+.scope b{color:var(--ink);font-weight:500}
+
+/* projects */
+.piece{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start;padding-block:clamp(2.5rem,6vw,4.5rem);border-bottom:1px solid var(--rule)}
+.piece:nth-of-type(even){grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.piece:nth-of-type(even) .stage{order:2}
+.stage{border-radius:6px;padding:clamp(1rem,3vw,2.25rem);display:grid;gap:clamp(.75rem,2vw,1.25rem);align-items:start;min-width:0}
+.stage.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stage.devs{background:var(--stage-devs)}
+.stage.film{background:var(--stage-film)}
+.stage.tv{background:var(--stage-tv)}
+.stage.meal{background:var(--stage-meal)}
+.stage.tv img{max-width:420px;margin-inline:auto}
+.stage button{all:unset;display:block;cursor:zoom-in;min-width:0}
+.stage button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stage img{display:block;width:100%;height:auto;border-radius:3px}
+.cap{min-width:0;position:sticky;top:2rem}
+.cap .tag{font:500 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 .9rem}
+h2{font:700 clamp(1.7rem,3.4vw,2.5rem)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 1rem;text-wrap:balance}
+.cap p{margin:0 0 1rem;max-width:34rem}
+dl{margin:1.25rem 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1rem;font-size:.9rem;border-top:1px solid var(--rule);padding-top:1rem}
+dt{font:500 .72rem/1.9 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+dd{margin:0}
+
+/* contact */
+.contact{padding-block:clamp(2.5rem,6vw,4.5rem) 0;display:grid;gap:1.25rem}
+.contact h2{margin:0}
+.contact ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:1.1rem}
+.contact .note{color:var(--mute);font-size:.9rem;max-width:34rem;margin:0}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,10,16,.92);display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:50;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
+.lb button{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));font:500 .8rem/1 var(--mono);background:#fff;color:#111;border:0;border-radius:99px;padding:.7rem 1rem;cursor:pointer}
+
+@media (max-width:820px){
+  .piece,.piece:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+  .piece:nth-of-type(even) .stage{order:0}
+  .cap{position:static}
+}
+@media (max-width:420px){
+  .stage.two{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .stage img{transition:transform .35s ease}
+  .stage button:hover img{transform:scale(1.015)}
+}
+</style>
+
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Graphic design portfolio · Chennai</p>
+      <h1>Athiena Rachel J</h1>
+    </div>
+    <p class="lede">Final-year Computer Science student at Rajalakshmi Engineering College. For two years I designed posters, stories, newsletters, magazine pages and event material for DEVS Club, Film Club and the CSE magazine Texplore, and I also design app screens in Figma.</p>
+    <div class="facts"><span>Figma</span><span>Adobe Photoshop</span><span>Print and social</span><span>UI screens</span></div>
+  </header>
+
+  <div class="scope">
+    <span><b>Posters</b> · stories · email headers</span>
+    <span><b>Print</b> · standees · banners · badges · brochures</span>
+    <span><b>Editorial</b> · monthly magazine · annual newsletter</span>
+    <span><b>Product</b> · app UI in Figma</span>
+  </div>
+
+  <section class="piece" aria-labelledby="p1">
+    <div class="stage devs two">
+      <button type="button" data-zoom><img src="img/devs-creators.jpg" alt="DEVS Club Creators Community poster: white block lettering on a dark purple space background with a megaphone, announcing a community limited to 200 members" width="962" height="1203"></button>
+      <button type="button" data-zoom><img src="img/devs-whyjoin.jpg" alt="DEVS Club Why Join poster listing five reasons to join the Creators Community, with an Apply Now button" width="920" height="1155"></button>
+    </div>
+    <div class="cap">
+      <p class="tag">DEVS Club REC · Social media</p>
+      <h2 id="p1">Creators Community launch</h2>
+      <p>A two-post set that recruits designers, editors and marketers into a club that is usually seen as coders only. The first post makes the offer, with a large headline over a purple space scene. The second answers "why join?" in five short lines and ends on one clear button.</p>
+      <dl>
+        <dt>Role</dt><dd>Graphic designer, Aug 2024 – Aug 2025</dd>
+        <dt>Also made</dt><dd>10 posters, 15+ stories, annual newsletter, standee</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="piece" aria-labelledby="p2">
+    <div class="stage film two">
+      <button type="button" data-zoom><img src="img/film-membership.jpg" alt="Film Club membership open poster: black block lettering over the word Announcement, lit by a studio spotlight on a tripod" width="1035" height="1035"></button>
+      <button type="button" data-zoom><img src="img/film-perks.jpg" alt="Film Club membership perks post listing four benefits: workshops, networking meets, find your crew, competitions" width="1051" height="1051"></button>
+    </div>
+    <div class="cap">
+      <p class="tag">Film Club REC · Instagram</p>
+      <h2 id="p2">Membership drive</h2>
+      <p>A swipe-through post for the Film Club's membership drive. The cover uses an oversized "Announcement" as a background texture and a studio light that spotlights the headline. The second slide turns four perks into a numbered list that is easy to scan.</p>
+      <dl>
+        <dt>Role</dt><dd>Graphic designer, Dec 2024 – Feb 2025</dd>
+        <dt>Tool</dt><dd>Adobe Photoshop</dd>
+        <dt>Also made</dt><dd>Sponsor brochures, event presentations, 5 posters, 5 stories</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="piece" aria-labelledby="p3">
+    <div class="stage tv">
+      <button type="button" data-zoom><img src="img/tamilvaran.jpg" alt="Tamil Varan app download poster: bold white headline on a pink gradient, a couple in traditional wear beside a phone showing a QR code and app store badges" width="1080" height="1350"></button>
+    </div>
+    <div class="cap">
+      <p class="tag">Freelance · App promotion</p>
+      <h2 id="p3">Tamil Varan app download</h2>
+      <p>A promotional poster for a Tamil matrimony app. The goal is one action: scan the code. The headline is the largest element, the phone and QR code sit in the middle of the layout, and the three trust points are in pill labels at the bottom left.</p>
+      <dl>
+        <dt>Role</dt><dd>Freelance designer</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="piece" aria-labelledby="p4">
+    <div class="stage meal">
+      <button type="button" data-zoom><img src="img/mealbridge-cover.jpg" alt="MealBridge cover slide: the tagline From Extra to Essential beside two illustrated people carrying boxes of food" width="610" height="336"></button>
+      <button type="button" data-zoom><img src="img/mealbridge-flow.jpg" alt="MealBridge onboarding screens: landing page, sign up, role selection, volunteer sign-in and volunteer home" width="982" height="457"></button>
+      <button type="button" data-zoom><img src="img/mealbridge-screens.jpg" alt="MealBridge app screens: user reports, donor listing, notifications and delivery accepted confirmation" width="777" height="414"></button>
+    </div>
+    <div class="cap">
+      <p class="tag">Project · UI design</p>
+      <h2 id="p4">MealBridge</h2>
+      <p>An app concept that moves surplus food from restaurants to people who need it. One flow serves four roles: volunteer, donor, user and NGO. I designed the screens from landing page to delivery confirmation, using a warm brown and peach palette, rounded cards and clear action buttons.</p>
+      <dl>
+        <dt>Role</dt><dd>UI designer</dd>
+        <dt>Tool</dt><dd>Figma</dd>
+        <dt>Screens</dt><dd>Landing, sign up, role selection, volunteer sign-in, home, reports, daily listing, notifications, delivery accepted</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer class="contact">
+    <h2>Let's work together</h2>
+    <p class="note">I'm applying for the Graphic Designer role at Leapuzo Creative Solutions. More work from DEVS Club, Film Club and Texplore is available on request.</p>
+    <ul>
+      <li>athienarachel@gmail.com</li>
+      <li><a href="https://www.linkedin.com/in/athiena-rachel-b1783129b" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/AthienaRae" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </footer>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img id="lbimg" alt=""><button type="button" id="lbx">Close</button></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),im=document.getElementById('lbimg'),x=document.getElementById('lbx'),last=null;
+  function close(){lb.classList.remove('on');im.removeAttribute('src');if(last)last.focus()}
+  document.querySelectorAll('[data-zoom]').forEach(function(b){
+    b.addEventListener('click',function(){var s=b.querySelector('img');last=b;im.src=s.currentSrc||s.src;im.alt=s.alt;lb.classList.add('on');x.focus()});
+  });
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close()});
+})();
+</script>
+
+</body>
+</html>
